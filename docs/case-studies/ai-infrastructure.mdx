@@ -47,11 +47,10 @@ The numbers match the list under [Open items](#open-items).
 A runbook stores what the team knows, but not the work of using it. During a Kubernetes incident, someone
 still has to read the alert, find the right runbook, gather the evidence and decide what it means.
 
-<mark>**GUESS 2:**</mark> The slow part of an incident was the diagnosis, not the fix. On-call engineers moved
-between cluster state, metrics, logs and recent changes to build one picture of the failure.
+In general, finding the cause can take longer than applying the fix, because the evidence is spread across
+cluster state, metrics, logs and recent changes. The result can also depend on who is on call.
 
-<mark>**GUESS 2:**</mark> The quality of the response depended on who was on call, because the knowledge that
-connects a symptom to a cause lived with a few engineers.
+<mark>**GAP 2:**</mark> Whether either point applied here.
 
 <mark>**GAP 3:**</mark> The baseline. How often these incidents happened, how long diagnosis took, and one
 example of an incident that made the case for this work.
@@ -191,7 +190,7 @@ something that failed or had to be redesigned.
 | No. | Type | What is needed |
 | --- | --- | --- |
 | 1 | GAP | Exact role and start date |
-| 2 | GUESS | Was diagnosis the slow part, and did it depend on who was on call? |
+| 2 | GAP | Was diagnosis the slow part, and did it depend on who was on call? |
 | 3 | GAP | Baseline numbers and one example incident |
 | 4 | GAP | The real constraints on the project |
 | 5 | GAP | The skills, plugins and MCP integrations that exist, and the systems they reach |
