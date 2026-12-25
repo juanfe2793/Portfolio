@@ -98,8 +98,8 @@ function Leadership() {
               <span className={styles.evidenceLabel}>The gateway platform I led, adopted across service domains</span>
             </li>
             <li>
-              <span className={styles.evidenceValue}>Team lead</span>
-              <span className={styles.evidenceLabel}>Leading the Kubernetes platform team</span>
+              <span className={styles.evidenceValue}>All Twilio</span>
+              <span className={styles.evidenceLabel}>Service communication, as one of the team’s leaders</span>
             </li>
             <li>
               <span className={styles.evidenceValue}>Promotions</span>
@@ -118,8 +118,15 @@ function Leadership() {
             toil and let the Kubernetes platform expand across regions.
           </p>
           <p>
-            <strong>I grow the engineers around me.</strong> I lead the Kubernetes platform team,
-            and engineers I have mentored there have been promoted to the next level.
+            <strong>I lead beyond a single platform.</strong> I started as one of the leaders of
+            Kubernetes connectivity and service mesh. Today I am one of the leaders of the team
+            responsible for reliable, secure service communication across Twilio, where we
+            introduced autonomous configuration and automated how infrastructure is created and
+            managed.
+          </p>
+          <p>
+            <strong>I grow the engineers around me.</strong> Engineers I have mentored have been
+            promoted to the next level.
           </p>
           <blockquote className={styles.pullQuote}>
             The highest-leverage platform work makes every team faster and more reliable
