@@ -100,7 +100,7 @@ Kong was the first integration. OpenTelemetry was later extended to some other s
 
 The load-testing framework packages k6 with Helm. An engineer can run a comprehensive load test with
 two standard commands, when they need one, without writing custom test code or standing up dedicated
-infrastructure.
+infrastructure. Some delivery pipelines also ran k6 as a performance gate.
 
 ---
 
@@ -128,5 +128,5 @@ became a shared one.
 - **Instrumentation** — OpenTelemetry Collector sidecar for Kong
 - **Metrics** — Prometheus metrics exported over OTLP to Grafana
 - **Dashboards** — Grafana templates for Kong health and container metrics
-- **Load Testing** — k6 and Helm, run on demand
+- **Load Testing** — k6 and Helm, run on demand and as a gate in some delivery pipelines
 - **Packaging** — Telemetry sidecar included in the gateway Terraform module

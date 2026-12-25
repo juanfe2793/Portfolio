@@ -39,7 +39,7 @@ export const projects: Project[] = [
   {
     title: 'Gateway Observability & On-Demand Load Testing',
     problem: 'A shared gateway needs proof that it is reliable, but visibility differed per gateway and every load test needed custom code and infrastructure.',
-    decision: 'Ship telemetry inside the gateway module first, then extend OpenTelemetry to other services, and package k6 with Helm so any engineer can run a load test on demand.',
+    decision: 'Ship telemetry inside the gateway module first, then extend OpenTelemetry to other services, and package k6 with Helm so any engineer can run a load test on demand, with a performance gate in some pipelines.',
     impact: 'Load testing went from days of setup to two commands, and multiple engineering teams adopted the framework beyond the gateway project.',
     metrics: ['OTel, Starting With Kong', 'On-demand k6', 'Multi-team Adoption'],
     tags: ['OpenTelemetry', 'k6', 'Grafana'],
