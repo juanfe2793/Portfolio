@@ -16,7 +16,7 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
   role="Staff Software Engineer — Platform Lead"
   duration="2024 – 2025"
   stack={['OpenTelemetry', 'Kong', 'Prometheus', 'Grafana', 'k6', 'Helm']}
-  impact="Cut load-test setup from days to two commands, in a framework adopted by multiple engineering teams, and made telemetry a built-in part of every gateway."
+  impact="Cut load-test setup from days to two commands, in a framework adopted by multiple engineering teams, and made telemetry a built-in part of the gateway before extending it to other services."
 />
 
 <p className="cs-lead">How making reliability easy to measure gave teams a reason to trust a shared gateway, and gave other teams a load-testing tool they could use for their own work.</p>
@@ -87,12 +87,14 @@ graph LR
 
 ## Two Pillars: Measure and Validate
 
-**Pillar 1: Kong observability via OpenTelemetry**
+**Pillar 1: OpenTelemetry, starting with Kong**
 
 An OpenTelemetry collector runs as a sidecar next to Kong. It scrapes Kong's Prometheus metrics and
 exports them over OTLP to Grafana. The sidecar ships inside the gateway's
 Terraform module, so a domain team that deploys a gateway gets its telemetry with it. Grafana
 dashboard templates cover Kong health and container metrics.
+
+Kong was the first integration. OpenTelemetry was later extended to some other services.
 
 **Pillar 2: On-demand performance testing with k6**
 
@@ -109,6 +111,7 @@ infrastructure.
 | Dimension | Before | After |
 |---|---|---|
 | Gateway visibility | Fragmented per gateway | Unified via OpenTelemetry pipeline |
+| OpenTelemetry scope | None on container-based Kong | Kong first, then some other services |
 | Load test setup | Days of custom development | Two commands, minutes of execution |
 | Who can run a load test | Engineers who built their own tooling | Any engineer, on demand |
 
