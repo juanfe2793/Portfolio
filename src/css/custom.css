@@ -548,6 +548,14 @@ article time,
   background-color: transparent !important;
 }
 
+/* Mermaid draws edge labels on a grey box, so dark text on it fails contrast. */
+[data-theme='dark'] .edgeLabel,
+[data-theme='dark'] .edgeLabel .label,
+[data-theme='dark'] .edgeLabel p {
+  color: var(--ink) !important;
+  background-color: var(--paper-deep) !important;
+}
+
 /* ── Accessibility ───────────────────────────────────────── */
 
 :focus-visible {

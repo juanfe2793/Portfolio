@@ -1,0 +1,206 @@
+---
+title: AI-Assisted Kubernetes Incident Response
+description: Turning Kubernetes runbooks into Claude skills and MCP integrations that help diagnose incidents.
+sidebar_label: 04 — AI Infrastructure
+sidebar_position: 4
+draft: true
+---
+
+import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
+
+{/* DRAFT. `draft: true` keeps this page out of the production build.
+    Every open item is tagged in the text and listed under "Open items".
+    Remove the tags, the notice and that section before publishing. */}
+
+<span className="eyebrow">CASE STUDY — 04</span>
+
+# AI-Assisted Kubernetes Incident Response
+
+:::caution[Draft, not ready to publish]
+
+Text without a tag restates what this site already says or explains a general idea. Everything else carries a tag:
+
+- <mark>**GAP**</mark> is a fact that is missing.
+- <mark>**GUESS**</mark> is an assumption that needs a yes, a no or a correction.
+- <mark>**CHECK**</mark> is a detail to clear for publication before it is written here.
+
+The numbers match the list under [Open items](#open-items).
+
+:::
+
+<CaseStudyHeader
+  number="04 / 04"
+  role="Staff Software Engineer [GAP 1: exact role]"
+  duration="[GAP 1: start date] – Present"
+  stack={['Claude', 'MCP', 'Terraform', 'Kubernetes']}
+  impact="[GAP 9: one sentence on the measured outcome, or on the goal if there is no result yet]"
+/>
+
+<p className="cs-lead">The last tier of platform engineering removed manual operations. This work goes after what is left: the cognitive overhead of working out what broke, where, and which runbook applies.</p>
+
+---
+
+<span className="cs-section-tag">The Problem</span>
+
+## Runbooks Still Need a Human to Run Them
+
+A runbook stores what the team knows, but not the work of using it. During a Kubernetes incident, someone
+still has to read the alert, find the right runbook, gather the evidence and decide what it means.
+
+<mark>**GUESS 2:**</mark> The slow part of an incident was the diagnosis, not the fix. On-call engineers moved
+between cluster state, metrics, logs and recent changes to build one picture of the failure.
+
+<mark>**GUESS 2:**</mark> The quality of the response depended on who was on call, because the knowledge that
+connects a symptom to a cause lived with a few engineers.
+
+<mark>**GAP 3:**</mark> The baseline. How often these incidents happened, how long diagnosis took, and one
+example of an incident that made the case for this work.
+
+<mark>**CHECK 14:**</mark> Incident details and internal numbers need clearance before they are written here.
+
+### Constraints
+
+An agent that can act on a cluster can also make an incident worse. Any design has to answer three questions
+before it is useful:
+
+1. **What can it read?** Logs and cluster state can hold sensitive data.
+2. **What can it change?** The permissions decide this, not the prompt.
+3. **Who is accountable?** An engineer still owns the incident.
+
+<mark>**GAP 4:**</mark> The real constraints on this project, such as security review, approved models, data
+handling rules, budget or team size.
+
+---
+
+<span className="cs-section-tag">Architectural Solution</span>
+
+## From Runbook to Agent
+
+The current build is agentic incident response for Kubernetes. It rests on two building blocks:
+
+- **Claude skills** hold the procedure. A skill packages the instructions for one kind of task, so a runbook
+  becomes something an agent can follow and a team can review.
+- **MCP integrations** provide the access. The Model Context Protocol gives the agent a defined set of tools
+  for reaching other systems, instead of open-ended access to them.
+
+<mark>**GAP 5:**</mark> The list of skills, plugins and MCP integrations that exist today, what each one does,
+and which of them other engineers can install.
+
+<mark>**CHECK 13:**</mark> Whether this is employer work, personal work or both, and what may be described in public.
+
+### Incident Flow
+
+<mark>**GUESS 6:**</mark> The diagram and the steps below show a likely design. They do not describe a confirmed
+system.
+
+```mermaid
+flowchart TB
+    accTitle: Proposed flow for agentic Kubernetes incident response
+    accDescr: An alert starts the Claude agent. The agent follows a runbook skill and reads evidence through MCP tools from the Kubernetes API and telemetry. It sends a diagnosis to the on-call engineer, who approves or rejects the proposed fix. An approved fix is applied to the cluster. A rejected fix goes back to manual response.
+    Alert["1. Alert fires"] --> Agent["2. Claude agent"]
+    Skill["Runbook skill"] -->|procedure| Agent
+    Agent -->|"3. read-only queries"| MCP["MCP tools"]
+    MCP --> Evidence["Kubernetes API<br/>and telemetry"]
+    Agent -->|"4. diagnosis and proposed fix"| Human{"5. On-call engineer<br/>approves?"}
+    Human -->|yes| Fix["6. Fix is applied"]
+    Human -->|no| Manual["6. Manual response"]
+```
+
+The same flow in text:
+
+1. An alert fires and starts the agent.
+2. The agent loads the skill that matches the alert.
+3. It collects evidence from the Kubernetes API and telemetry through read-only MCP tools.
+4. It returns a diagnosis, the evidence behind it and a proposed fix.
+5. The on-call engineer approves or rejects the fix.
+6. An approved fix is applied. A rejected one goes back to manual response.
+
+### Terraform From Intent
+
+The same approach applies before an incident. An engineer describes the infrastructure they need, and Claude
+generates the Terraform for it.
+
+<mark>**GUESS 7:**</mark> The generated code builds on existing Terraform modules and goes through the same pull
+request review and plan as code written by hand.
+
+### Key Decisions
+
+| Decision | Rationale | Status |
+| --- | --- | --- |
+| Skills hold the procedure, MCP tools hold the access | Each can be reviewed and changed without the other | <mark>**GUESS 8**</mark> |
+| Read-only access by default | A wrong diagnosis costs time, a wrong write can cost availability | <mark>**GUESS 8**</mark> |
+| A person approves every change | Accountability stays with the engineer who owns the incident | <mark>**GUESS 8**</mark> |
+
+<mark>**GAP 8:**</mark> The alternatives that were considered and why they were rejected.
+
+---
+
+<span className="cs-section-tag">Business Impact</span>
+
+## What Changed
+
+There are no results in this section yet, and none should be implied. These are the measures that would show
+whether the work paid off:
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Time from alert to diagnosis | <mark>**GAP 9**</mark> | <mark>**GAP 9**</mark> |
+| Share of diagnoses the engineer accepted | Not applicable | <mark>**GAP 9**</mark> |
+| Incidents handled with the agent | Not applicable | <mark>**GAP 9**</mark> |
+| Teams or engineers using the skills | Not applicable | <mark>**GAP 9**</mark> |
+
+<mark>**GAP 10:**</mark> The current stage: prototype, pilot or production. The home page says these tools "run
+self-healing Kubernetes workflows" and also calls incident response the "current build".
+
+### Where This Goes Next
+
+The north star is zero-touch, self-healing infrastructure.
+
+<mark>**GAP 11:**</mark> The next milestone, and what has to be true before an agent may act without approval.
+
+---
+
+<span className="cs-section-tag">Retrospective</span>
+
+## What I Learned
+
+The results of bringing Claude into infrastructure work have been
+[surprising in both directions](/blog/dispatches-from-the-platform-layer).
+
+<mark>**GAP 12:**</mark> One example from each direction: something that worked better than expected, and
+something that failed or had to be redesigned.
+
+---
+
+<span className="cs-section-tag">Technical Implementation</span>
+
+## Stack
+
+- **Agent:** Claude, with custom skills
+- **Integration:** Model Context Protocol (MCP)
+- **Infrastructure as code:** Terraform
+- **Target platform:** Kubernetes
+- **Telemetry, alerting and runtime:** <mark>**GAP 5**</mark>
+
+---
+
+<span className="cs-section-tag">Remove Before Publishing</span>
+
+## Open Items
+
+| No. | Type | What is needed |
+| --- | --- | --- |
+| 1 | GAP | Exact role and start date |
+| 2 | GUESS | Was diagnosis the slow part, and did it depend on who was on call? |
+| 3 | GAP | Baseline numbers and one example incident |
+| 4 | GAP | The real constraints on the project |
+| 5 | GAP | The skills, plugins and MCP integrations that exist, and the systems they reach |
+| 6 | GUESS | Does the flow match the real design? |
+| 7 | GUESS | How is generated Terraform reviewed and applied? |
+| 8 | GUESS and GAP | Are the three decisions right, and which alternatives were rejected? |
+| 9 | GAP | Measured results, or a statement that there are none yet |
+| 10 | GAP | Prototype, pilot or production |
+| 11 | GAP | Next milestone and the bar for acting without approval |
+| 12 | GAP | One success and one failure |
+| 13 | CHECK | Is the work employer work, personal work or both, and may it be described in public? |
+| 14 | CHECK | Clear before writing: incident details, internal tool and system names, alert and cluster data, security controls, model or vendor arrangements, and any internal numbers |
