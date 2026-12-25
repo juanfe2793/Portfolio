@@ -34,7 +34,7 @@ function Hero() {
       <p className={styles.heroLede}>
         For more than a decade I have built cloud infrastructure where reliability is a product
         feature. At Twilio I lead platform work that turns one team's solution into every
-        team's foundation, from a multi-million RPS gateway to AI-native operations.
+        team's foundation, from a gateway validated at multi-million RPS to AI-native operations.
       </p>
       <div className={styles.heroActions}>
         <Link className={styles.primaryCta} to="/docs/case-studies">
@@ -95,7 +95,7 @@ function Leadership() {
           <ul className={styles.evidence} aria-label="Leadership highlights">
             <li>
               <span className={styles.evidenceValue}>Millions</span>
-              <span className={styles.evidenceLabel}>RPS across the gateway platform I built</span>
+              <span className={styles.evidenceLabel}>RPS validated on the gateway platform I built</span>
             </li>
             <li>
               <span className={styles.evidenceValue}>Team lead</span>
@@ -107,8 +107,8 @@ function Leadership() {
             </li>
           </ul>
           <p>
-            I built the <strong>high-throughput gateway infrastructure</strong> that carries
-            cross-service communication at multi-million requests per second. The
+            I built the <strong>high-throughput gateway infrastructure</strong> for
+            cross-domain communication, validated at multi-million requests per second under stress testing. The
             Kong-based gateway on top of it became the <strong>organizational standard</strong> for
             cross-domain connectivity.
           </p>
