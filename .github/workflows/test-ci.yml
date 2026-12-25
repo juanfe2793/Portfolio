@@ -46,7 +46,7 @@ jobs:
           SERVER_PID=$!
 
           for i in $(seq 1 15); do
-            curl -sf http://localhost:3000/Portfolio/ > /dev/null && break
+            curl -sf http://localhost:3000/ > /dev/null && break
             sleep 2
           done
 
@@ -55,10 +55,10 @@ jobs:
             echo "OK:   $1"
           }
 
-          check http://localhost:3000/Portfolio/
-          check http://localhost:3000/Portfolio/docs/portfolio/cv/
-          check http://localhost:3000/Portfolio/docs/case-studies/
-          check http://localhost:3000/Portfolio/docs/guides/
-          check http://localhost:3000/Portfolio/blog/
+          check http://localhost:3000/
+          check http://localhost:3000/docs/portfolio/cv/
+          check http://localhost:3000/docs/case-studies/
+          check http://localhost:3000/docs/guides/
+          check http://localhost:3000/blog/
 
           kill $SERVER_PID

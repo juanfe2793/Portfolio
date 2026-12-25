@@ -2,7 +2,7 @@
 
 Personal portfolio and technical blog for a **Staff Software Engineer** specializing in cloud-native infrastructure, API gateways, Kubernetes, and SRE. Built with **Docusaurus v3** (React 19 / TypeScript), deployed to GitHub Pages.
 
-**Live site:** [https://juanfe2793.github.io/Portfolio/](https://juanfe2793.github.io/Portfolio/)
+**Live site:** [https://felipegomez.me/](https://felipegomez.me/)
 
 ---
 

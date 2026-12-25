@@ -139,7 +139,7 @@ next_series_title: "Next Post Title"
 
 - **`.github/workflows/ci.yml`**: Deploys to GitHub Pages on push to `main`
 - **`.github/workflows/test-ci.yml`**: Build + typecheck on PRs and pushes to `main`
-- Deployment target: `https://juanfe2793.github.io/Portfolio/`
+- Deployment target: `https://felipegomez.me/`
 
 ## Licensing
 

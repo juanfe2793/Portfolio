@@ -21,7 +21,7 @@ const config: Config = {
     {
       src: 'https://plausible.io/js/script.js',
       defer: true,
-      'data-domain': 'juanfe2793.github.io',
+      'data-domain': 'felipegomez.me',
     },
   ],
 
@@ -39,10 +39,10 @@ const config: Config = {
   },
 
   // Set the production url of your site here
-  url: 'https://juanfe2793.github.io',
+  url: 'https://felipegomez.me',
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/Portfolio/',
+  // '/' because GitHub Pages serves the site from the root of the custom domain
+  baseUrl: '/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -127,12 +127,12 @@ const config: Config = {
     metadata: [
       { name: 'og:title', content: 'Juan Felipe Gómez — Staff Software Engineer' },
       { name: 'og:description', content: 'Platform infrastructure at organizational scale. Multi-million RPS, five-nines availability, AI-native systems.' },
-      { name: 'og:image', content: 'https://juanfe2793.github.io/Portfolio/img/social-card.png' },
+      { name: 'og:image', content: 'https://felipegomez.me/img/social-card.png' },
       { name: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'Juan Felipe Gómez — Staff Software Engineer' },
       { name: 'twitter:description', content: 'Platform infrastructure at organizational scale. Multi-million RPS, five-nines availability, AI-native systems.' },
-      { name: 'twitter:image', content: 'https://juanfe2793.github.io/Portfolio/img/social-card.png' },
+      { name: 'twitter:image', content: 'https://felipegomez.me/img/social-card.png' },
     ],
     colorMode: {
       defaultMode: 'light',
