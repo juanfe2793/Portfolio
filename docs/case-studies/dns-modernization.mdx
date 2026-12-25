@@ -16,10 +16,10 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
   role="Staff Software Engineer — Platform Lead"
   duration="2024 – 2025"
   stack={['Route53', 'Terraform', 'ExternalDNS', 'AWS EKS', 'Helm', 'Python']}
-  impact="Eliminated roughly 80% of DNS operational toil and enabled a multi-region Kubernetes platform to scale without DNS as a bottleneck."
+  impact="Removed roughly 80% of DNS operational toil and let a multi-region Kubernetes platform grow without waiting on DNS."
 />
 
-<p className="cs-lead">How replacing fragmented, ticket-driven DNS management with an agnostic, code-defined boundary eliminated roughly 80% of DNS operational toil and enabled a unified Kubernetes platform to scale across regions without DNS as a bottleneck.</p>
+<p className="cs-lead">How treating DNS as a platform capability, instead of an operational task, removed roughly 80% of the toil and unblocked a multi-region Kubernetes platform.</p>
 
 <div className="cs-metric-grid">
   <div className="cs-metric">
@@ -31,8 +31,8 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
     <span className="cs-metric-label">DNS Toil Removed</span>
   </div>
   <div className="cs-metric">
-    <span className="cs-metric-value">0</span>
-    <span className="cs-metric-label">Manual DNS Interventions</span>
+    <span className="cs-metric-value">No tickets</span>
+    <span className="cs-metric-label">For A New Service Record</span>
   </div>
   <div className="cs-metric">
     <span className="cs-metric-value">Multi</span>
@@ -46,18 +46,17 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
 
 ## DNS as an Organizational Bottleneck
 
-The platform unification initiative aimed to unify a large number of services under a common Kubernetes platform.
-DNS was the hidden blocker. The existing state:
+The goal was to bring a large number of services onto one Kubernetes platform. DNS was the hidden
+blocker, because every step of that migration depended on it:
 
 - **Manual record management** — every new service, cluster migration, or region expansion
   required a ticket and human intervention.
-- **Brittle multi-cluster discovery** — services in one region couldn't reliably resolve
-  services in another without custom, error-prone workarounds.
-- **No namespace isolation** — DNS changes in one domain could silently break another.
-- **Audit impossibility** — no code-of-record for what DNS state *should* be, only what it *was*.
+- **Custom multi-cluster discovery** — resolving services across regions needed its own workarounds.
+- **Shared blast radius** — DNS changes were not isolated by domain.
+- **No source of truth** — there was no code that said what DNS state *should* be.
 
-The on-call rotation was spending a disproportionate amount of time on DNS incidents.
-The root cause was structural: DNS was treated as an operational task, not a platform capability.
+Faster ticket handling would not have fixed this. The cause was structural: DNS was treated as an
+operational task, not a platform capability. That reframing shaped every decision that followed.
 
 ---
 
@@ -124,11 +123,14 @@ Self-service without blast radius.
 | New service DNS record | Ticket → wait → manual entry | Service annotation → auto-synced |
 | Cluster migration | Multi-day DNS coordination | Transparent to all consumers |
 | Multi-region expansion | Manual replication per region | Single controller, all regions |
-| On-call DNS incidents | Frequent | Near-zero |
+| Source of truth | Live DNS state | Reviewed code |
 
 The **roughly 80% reduction in DNS operational toil** was measured through on-call incident
-frequency before and after the rollout. Engineers reclaimed time previously spent
-on DNS firefighting and redirected it to platform improvements.
+frequency before and after the rollout.
+
+The larger effect was on the platform roadmap. Teams could migrate clusters and add regions without
+planning around DNS, and platform engineers moved from handling DNS requests to improving the
+platform.
 
 ---
 

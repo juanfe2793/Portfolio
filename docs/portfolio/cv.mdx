@@ -17,7 +17,7 @@ import SocialLinks from "@site/src/components/SocialLinks";
 
 **Staff Software Engineer | Platform Infrastructure & SRE**
 
-Expert in scaling cloud-native infrastructure, high-throughput API gateways, and resilient platform services.
+I turn problems that every team solves alone into platforms the whole organization can rely on.
 
 <SocialLinks />
 
@@ -25,11 +25,11 @@ Expert in scaling cloud-native infrastructure, high-throughput API gateways, and
 
 <div className="eyebrow">01 — ABOUT</div>
 
-10+ years experience Platform & Infrastructure Software Engineer that architect and deliver reliable systems for global and high-throughput scale products — API gateways, service mesh connectivity, DNS architecture, Public Ingress/Egress and the observability tooling that makes reliability measurable across distributed systems. Over four years at Twilio I led the zero-to-production delivery of a cloud-native domain gateway platform, validated at **multi-million RPS** under stress testing, and drove inter-platform service reliability to a **five-nines target**, building the baseline for customer trust.
+Platform and infrastructure engineer with 10+ years of experience in API gateways, DNS, Kubernetes and observability. At Twilio I led a domain gateway platform from zero to production. It became the organizational standard for cross-domain connectivity, was validated at **multi-million RPS** under stress testing, and works toward a **five-nines availability target**. I focus on the decisions that outlast a single project: shared standards, clear ownership and tooling that lets teams serve themselves.
 
 ---
 
-<div className="eyebrow">03 — PROFESSIONAL EXPERIENCE</div>
+<div className="eyebrow">02 — PROFESSIONAL EXPERIENCE</div>
 
 <Timeline
   entries={[
@@ -53,110 +53,95 @@ Expert in scaling cloud-native infrastructure, high-throughput API gateways, and
             </strong>
             <ul style={{ margin: "0.5rem 0 0 0", paddingLeft: "1.25rem" }}>
               <li>
-                <strong>API Gateway:</strong> Led the design of the domain
-                gateway infrastructure using <strong>Kong</strong>, validated at{" "}
-                <strong>multi-million RPS</strong> under stress testing.
+                <strong>Set the gateway standard:</strong> led the design and
+                delivery of a Kong-based platform adopted across service
+                domains, validated at <strong>multi-million RPS</strong> under
+                stress testing.
               </li>
               <li>
-                <strong>DNS Modernization:</strong> Designed domain-scoped,
-                platform-agnostic DNS hierarchy across Kubernetes, VM, and
-                serverless container runtimes with blast-radius isolation per
-                domain.
+                <strong>Removed DNS as a bottleneck:</strong> moved DNS from
+                tickets to code and cut operational toil by{" "}
+                <strong>roughly 80%</strong>.
               </li>
               <li>
-                <strong>Reliability:</strong> Drove inter-service success rate
-                to a <strong>five-nines target</strong> at very high sustained
-                throughput.
+                <strong>Made load testing self-service:</strong> reduced setup
+                from days to two commands, in a framework adopted by multiple
+                engineering teams.
               </li>
             </ul>
           </div>
           <strong>Platform & Gateway Architecture</strong>
           <ul style={{ margin: "0.25rem 0 0.75rem 0", paddingLeft: "1.25rem" }}>
             <li>
-              Led design, planning, and delivery of the domain gateway
-              infrastructure — a reusable Terraform module providing a
-              production-grade Kong API gateway (ECS autoscaling, NLB, TLS/gRPC,
-              S3 config, VPC PrivateLink, OTel observability).
+              Led the domain gateway platform from design to production, as a
+              reusable Terraform module that each domain deploys and owns.
+              Onboarding went from weeks to minutes.
             </li>
             <li>
-              Designed and implemented cross-account VPC PrivateLink Terraform
-              modules (EndpointService + RAM share + client-side SSM parameter
-              discovery); reduced connectivity onboarding to a plug-in module.
+              Designed the cross-account connectivity modules on AWS PrivateLink,
+              which turned private connectivity between accounts into a plug-in
+              module.
             </li>
             <li>
-              Authored ADRs and architecture documents for Terraform module
-              delivery, Kong plugin lifecycle, and stress/load/performance
-              testing.
+              Wrote the ADRs and architecture documents behind module delivery,
+              the Kong plugin lifecycle and performance testing.
             </li>
           </ul>
           <strong>DNS Infrastructure</strong>
           <ul style={{ margin: "0.25rem 0 0.75rem 0", paddingLeft: "1.25rem" }}>
             <li>
-              Designed and implemented the domain-scoped DNS hierarchy
-              platform-agnostic across the company's runtime environments.
+              Designed a domain-scoped DNS hierarchy that works the same way across
+              Kubernetes, VM and container runtimes, and limits the blast radius
+              of a change to one domain.
             </li>
             <li>
-              Built the Route 53 hosted-zone Terraform module and DNS delegation
-              chain; hardened records with <code>prevent_destroy</code>{" "}
-              lifecycle rules.
+              Built the Route 53 Terraform module and delegation chain, with
+              guardrails that protect production records from manual changes.
             </li>
             <li>
-              Implemented guardrails in production accounts to avoid manual
-              manipulation of DNS infrastructure.
-            </li>
-            <li>
-              Supported DNS sharding design; guided DNS delegation ownership
-              model across platform teams.
+              Guided the DNS delegation and ownership model across platform teams.
             </li>
           </ul>
           <strong>Reliability & Observability</strong>
           <ul style={{ margin: "0.25rem 0 0.75rem 0", paddingLeft: "1.25rem" }}>
             <li>
-              Led load-balancer configuration hardening based on production
-              learnings; raised inter-platform success rate to a five-nines
-              target.
+              Raised inter-platform reliability toward a five-nines target by
+              hardening load balancer configuration.
             </li>
             <li>
-              Implemented Kong observability via OpenTelemetry sidecar exporting
-              Prometheus metrics to the internal Grafana platform — first
-              OTel integration for container-based Kong at the company.
+              Delivered the first OpenTelemetry integration for container-based
+              Kong at the company, with Grafana dashboard templates for gateway
+              health.
             </li>
             <li>
-              Built Grafana dashboard templates for Kong health and ECS metrics.
-            </li>
-            <li>
-              Executed chaos/failure injection on Kong to validate gateway
-              resilience and document recovery behavior.
+              Ran chaos and failure injection on the gateway to validate its
+              resilience and document how it recovers.
             </li>
           </ul>
           <strong>Testing & Developer Experience</strong>
           <ul style={{ margin: "0.25rem 0 0.75rem 0", paddingLeft: "1.25rem" }}>
             <li>
-              Built the on-demand performance testing framework (k6 + Helm +
-              Datadog); adopted by multiple engineering teams.
+              Built the on-demand performance testing framework (k6, Helm and
+              Datadog), adopted by multiple engineering teams.
             </li>
             <li>
-              Added ECS circuit breaker and rollback configuration to the API
-              gateway Terraform module; enabled safe progressive delivery.
+              Added circuit breaker and rollback to the gateway module, so teams
+              get safe progressive delivery by default.
             </li>
             <li>
-              Drove contributor documentation for the platform; wrote the
-              gateway runbook and led a resilience gameday.
+              Wrote the gateway runbook and contributor documentation, and led a
+              resilience gameday.
             </li>
           </ul>
           <strong>Mentoring & Cross-Team Influence</strong>
           <ul style={{ margin: "0.25rem 0 0 0", paddingLeft: "1.25rem" }}>
             <li>
-              Provided technical guidance and pair programming for ingress
-              sharding rollout, DNS sharding design, and sharding verification
-              — mentoring multiple engineers across workstreams.
+              Mentored multiple engineers across ingress sharding, DNS sharding
+              and verification work.
             </li>
             <li>
-              Led knowledge transfer sessions on Domain Gateway architecture
-              fundamentals for the broader team.
-            </li>
-            <li>
-              Supported onboarding of additional teams to the gateway platform.
+              Led knowledge transfer sessions on gateway architecture and supported
+              the onboarding of additional teams to the platform.
             </li>
           </ul>
         </>
@@ -254,7 +239,7 @@ Expert in scaling cloud-native infrastructure, high-throughput API gateways, and
 
 ---
 
-<div className="eyebrow">04 — TECHNICAL SKILLS</div>
+<div className="eyebrow">03 — TECHNICAL SKILLS</div>
 
 ### API Gateway & Service Mesh
 

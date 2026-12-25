@@ -16,15 +16,15 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
   role="Staff Software Engineer — Platform Lead"
   duration="2024 – 2025"
   stack={['OpenTelemetry', 'Kong', 'Prometheus', 'Grafana', 'k6', 'Helm']}
-  impact="Delivered the company's first OpenTelemetry integration for container-based Kong, and an on-demand k6 load-testing framework adopted by multiple engineering teams."
+  impact="Cut load-test setup from days to two commands, in a framework adopted by multiple engineering teams, and made telemetry a built-in part of every gateway."
 />
 
-<p className="cs-lead">How an OpenTelemetry sidecar made the Kong gateway platform measurable, and how an on-demand k6 framework replaced days of custom load-test setup with two commands.</p>
+<p className="cs-lead">How making reliability easy to measure gave teams a reason to trust a shared gateway, and gave other teams a load-testing tool they could use for their own work.</p>
 
 <div className="cs-metric-grid">
   <div className="cs-metric">
-    <span className="cs-metric-value">First</span>
-    <span className="cs-metric-label">OTel Integration for Container-Based Kong</span>
+    <span className="cs-metric-value">Built in</span>
+    <span className="cs-metric-label">Telemetry In The Gateway Module</span>
   </div>
   <div className="cs-metric">
     <span className="cs-metric-value">2</span>
@@ -112,8 +112,9 @@ infrastructure.
 | Load test setup | Days of custom development | Two commands, minutes of execution |
 | Who can run a load test | Engineers who built their own tooling | Any engineer, on demand |
 
-The framework was used to validate the gateway platform under stress and was adopted by multiple
-engineering teams, including the edge team for their own proxy testing.
+The framework validated the gateway platform under stress, and then spread. Multiple engineering
+teams adopted it, including the edge team for their own proxy testing. A tool built for one project
+became a shared one.
 
 ---
 

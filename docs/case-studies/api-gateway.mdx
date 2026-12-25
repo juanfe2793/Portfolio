@@ -16,10 +16,10 @@ import CaseStudyHeader from "@site/src/components/CaseStudyHeader";
   role="Staff Software Engineer — Platform Lead"
   duration="2025 – Present"
   stack={['Kong', 'Terraform', 'AWS', 'Istio', 'Envoy', 'GitHub Actions']}
-  impact="Became the organizational standard for cross-domain connectivity at a large-scale cloud communications platform, validated at multi-million RPS with a five-nines availability target."
+  impact="Became the organizational standard for cross-domain connectivity and cut gateway onboarding from weeks to minutes, on a platform validated at multi-million RPS."
 />
 
-<p className="cs-lead">How a Kong-based domain gateway became the foundational communication layer for a platform's core service domains — running DB-less on a serverless container runtime, exposed through AWS PrivateLink, and consumed as a self-service Terraform module.</p>
+<p className="cs-lead">How a problem that every service domain was solving alone became one gateway platform, owned by the teams that use it and standard across the organization.</p>
 
 <div className="cs-metric-grid">
   <div className="cs-metric">
@@ -40,14 +40,12 @@ import CaseStudyHeader from "@site/src/components/CaseStudyHeader";
   </div>
 </div>
 
-A large-scale cloud communications platform required a standardized, high-performance API
-gateway to enable secure cross-domain communication across its core service domains. I led the
-design, planning, and implementation of a Kong-based domain gateway infrastructure that now serves
-as the foundational communication layer for those domains. The system was validated at **multi-million
-requests per second** under stress, processed **billions of requests** in comprehensive performance
-testing, and moved endpoint reliability to a **five-nines target** following load-balancer layer
-hardening. Built on a serverless container runtime in DB-less mode, the infrastructure is exposed through
-AWS PrivateLink for secure, private cross-account connectivity.
+I led the design, planning and delivery of the platform. The decision that
+defines it is ownership. Each domain deploys and owns its own gateway from a shared Terraform module, so
+the standard spreads while the ownership stays with the teams.
+
+The result was validated at **multi-million requests per second** under stress, processed **billions
+of requests** in performance testing, and works toward a **five-nines availability target**.
 
 ---
 
@@ -62,17 +60,16 @@ fragmented approaches, inconsistent reliability, and operational overhead that s
 the number of domains.
 
 The system needed to handle millions of requests per second while maintaining sub-second recovery
-times during infrastructure failures. Any downtime or degradation in cross-domain communication had
-a direct impact on customer-facing products.
+times during infrastructure failures, because customer-facing products depend on cross-domain
+communication.
 
 ### Legacy Integration Constraints
 
 The infrastructure landscape was mixed. Communication paths spanned cloud-native workloads and
 non-cloud-native platforms, including a Kubernetes-based platform and a legacy VM-based platform. A
 gateway solution had to bridge these worlds without requiring wholesale migration of legacy systems.
-Production incident reviews underscored the urgency: the existing architecture lacked the resilience
-to absorb single-instance failures gracefully, which is exactly the property a shared gateway layer
-has to guarantee.
+A shared gateway also raises the bar for resilience: every domain depends on it, so it has to absorb
+the loss of a single instance without its consumers noticing.
 
 ### Operational Requirements
 
@@ -210,26 +207,30 @@ beyond the original gateway project.
 
 ## What Changed
 
-Stress testing demonstrated that the system can absorb peak traffic well beyond current production
-requirements. Comprehensive performance testing processed **billions of HTTP requests** without
-degradation in error rate or latency, confirming the stability of the DB-less Kong configuration,
-the auto-scaling policy, and the underlying serverless container infrastructure.
+The gateway stopped being something each domain builds and became something each domain uses.
+Domain teams now start from a working, secure and observable gateway, and spend their time on their
+own services.
 
 | Dimension              | Before                      | After                                   |
 | ---------------------- | --------------------------- | --------------------------------------- |
 | Gateway onboarding     | Weeks of custom development | Minutes via `terraform apply`           |
-| Endpoint reliability   | Vulnerable to instance loss | Five-nines target after LB hardening    |
+| Endpoint reliability   | Defined per domain          | Shared five-nines target                |
 | Performance validation | Days of custom development  | Two commands, minutes of execution      |
 | Operational visibility | Fragmented per gateway      | Unified via OpenTelemetry pipeline      |
-| Config drift           | Frequent snowflakes         | Zero — module is the source of truth    |
+| Config drift           | Bespoke setups per domain   | Module is the source of truth           |
 
-The self-service Terraform module eliminated the need for domain teams to build and maintain bespoke
-gateway infrastructure. A governed Kong plugin monorepo established a controlled workflow for custom
-plugin development, enabling teams to extend gateway functionality through Lua and Go plugins without
-risking the stability of the shared platform. A domain-level DNS delegation model, combined with a
-platform-agnostic internal namespace, created a connectivity model that works uniformly across
-legacy VM-based, Kubernetes, and cloud-native platforms — resolving the fragmentation that previously
-required per-platform integration work.
+Three effects reached beyond the gateway itself:
+
+- **One standard, distributed ownership.** Domain teams no longer build and maintain bespoke gateway
+  infrastructure, and they don't wait on a central team either.
+- **Safe extension.** A governed Kong plugin monorepo lets teams add Lua and Go plugins through a
+  controlled workflow, without risking the stability of the shared platform.
+- **One connectivity model.** Domain-level DNS delegation and a platform-agnostic namespace work the
+  same way across legacy VM-based, Kubernetes and cloud-native platforms, which removed per-platform
+  integration work.
+
+Performance testing processed **billions of HTTP requests** without degradation in error rate or
+latency, so teams could adopt the platform on evidence instead of trust.
 
 ---
 
