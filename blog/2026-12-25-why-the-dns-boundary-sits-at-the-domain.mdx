@@ -1,0 +1,97 @@
+---
+title: "Why the DNS Boundary Sits at the Domain"
+slug: why-the-dns-boundary-sits-at-the-domain
+date: 2026-12-25
+authors: [juanfe]
+tags: [platform-engineering, sre, leadership]
+description: "The decision behind the DNS boundary: where to draw it, what the alternatives offered, and what the choice costs."
+image: https://juanfe2793.github.io/Portfolio/img/social-card.png
+---
+
+Automating DNS records is the easy part. The decision that matters comes first: who is allowed to break which names. We drew that line at the domain, and most of the design follows from it.
+
+{/* truncate */}
+
+The [DNS modernization case study](/docs/case-studies/dns-modernization) covers what was built and what changed. This post covers the choice behind it: where the boundary could have gone, why it went where it did, and what we pay for it.
+
+## The question was ownership
+
+DNS changes went through tickets, and a change in one domain could silently break another. The obvious reading is that DNS was too slow. Automation fixes slow.
+
+But automation on its own also removes the only control the old process had, which was a person reading the change. If every cluster can write to a shared zone, a bad change no longer waits in a queue. It ships.
+
+So the question to settle before any tooling is how far a mistake should be able to travel.
+
+## Where the line could go
+
+There are four natural places to put a DNS boundary. Each one makes something easy and something else expensive.
+
+| Boundary | What it makes easy | What it costs |
+|---|---|---|
+| **One shared zone** | One place to look, no delegation to manage | Every writer shares one failure domain |
+| **Per cluster** | Clear isolation, simple controller setup | Cluster identity leaks into names, so a migration becomes a rename |
+| **Per team** | Matches the org chart today | Names change when the org chart does |
+| **Per domain** | Isolation that survives migrations and reorganizations | More zones, and someone has to own the delegation |
+
+:::caution[OPEN FACT 1: alternatives]
+The comparison of options in this post is general analysis of the design space, not a record of what happened. To be confirmed before publishing.
+:::
+
+The shared zone deserves a fair hearing, because it can be made safer. Route 53 supports [IAM conditions on record names, types and actions](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html), so one zone can hold many writers with different permissions. But then the isolation lives entirely in policy. One condition that is too broad reopens the whole zone, and nothing about the zone itself tells you.
+
+With a zone per domain, the isolation is visible in the structure. A mistake in one domain's zone stays in that domain.
+
+## Names that outlive the platform
+
+A per-cluster boundary fails for a different reason. A name is a contract with every client that uses it. If the name says which cluster a service runs in, moving the service breaks the contract.
+
+That mattered because Kubernetes was not the only runtime. The hierarchy had to work across Kubernetes, virtual machines and serverless containers, and services were moving between them. The business domain was the part of a service's identity that did not change when the platform did.
+
+The rule is short: **a name says what a service is, never where it runs.**
+
+## Two tools, on purpose
+
+Zones and records change for different reasons, so they are managed in different ways.
+
+- **Zones, delegation and permissions** live in Terraform. They change rarely, and a mistake is wide, so they go through review.
+- **Service records** are managed by ExternalDNS. They change whenever a service does, and a mistake is narrow, so they follow the workload without a review step.
+
+Putting everything in Terraform would give one history for all of DNS, but every new service would wait on a pull request. That is the ticket queue with better tooling. Putting everything in the controller would leave the boundary itself in the hands of the thing it is meant to contain.
+
+The cost of the split is that no single place shows the full state of DNS. Terraform knows the structure, the clusters know the records, and an engineer in an incident has to know which one to ask.
+
+:::caution[OPEN FACT 2: controller layout]
+This section describes the pattern in general. Details to be confirmed before publishing.
+:::
+
+## What we pay for it
+
+**Delegation is now a product.** Each new domain needs a zone, an owner and a permission set. A Terraform module makes that repeatable. It does not decide who owns a name that two teams both claim.
+
+**A controller can be wrong quickly.** ExternalDNS can be configured to delete records as well as create them. That keeps DNS clean, and it means a bad change in a cluster can remove a working name. What Terraform manages is protected separately, with lifecycle rules and guardrails against manual changes in production accounts.
+
+**Failover is still bound by caching.** Clients keep the same name when a service moves, but resolvers keep the old answer until its TTL expires. A stable name removes the coordination. It does not remove the wait.
+
+:::caution[OPEN FACT 3: costs]
+These costs follow from the design in general. To be confirmed before publishing.
+:::
+
+## A name is not a route
+
+DNS can hand a client the right address in another region. It cannot make that address reachable. A multi-region boundary depends on a network underneath it, and the two are easy to confuse during an incident because both look like "the service is down".
+
+:::caution[OPEN FACT 4: network layer]
+This section is general and makes no claim about a specific network. To be confirmed before publishing.
+:::
+
+## When I would choose differently
+
+:::caution[OPEN FACT 5: author's judgment]
+This section is a proposed position. To be confirmed before publishing.
+:::
+
+For a small number of teams on one cluster, I would start with a shared zone and tight IAM conditions. Delegation is overhead until there are enough writers for isolation to be worth it.
+
+The signal to move is when someone breaks a name they did not know existed. At that point the shared zone has stopped being simple.
+
+Tools like ExternalDNS and Terraform can be replaced later. The names, and who is allowed to break them, are much harder to change, so that is the part to decide with the most care.
