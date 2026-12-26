@@ -102,8 +102,8 @@ function Leadership() {
               <span className={styles.evidenceLabel}>Service communication, as one of the team’s leaders</span>
             </li>
             <li>
-              <span className={styles.evidenceValue}>Promotions</span>
-              <span className={styles.evidenceLabel}>Engineers mentored to the next level</span>
+              <span className={styles.evidenceValue}>5 promotions</span>
+              <span className={styles.evidenceLabel}>Engineers I mentor: four to senior, one to staff</span>
             </li>
           </ul>
           <p>
@@ -125,8 +125,8 @@ function Leadership() {
             managed.
           </p>
           <p>
-            <strong>I grow the engineers around me.</strong> Engineers I have mentored have been
-            promoted to the next level.
+            <strong>I grow the engineers around me.</strong> Five engineers I mentor have been
+            promoted: four to senior and one to staff, the level I hold myself.
           </p>
           <blockquote className={styles.pullQuote}>
             The highest-leverage platform work makes every team faster and more reliable
