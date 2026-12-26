@@ -32,9 +32,9 @@ function Hero() {
         I design the platforms <em>other engineers</em> build on.
       </Heading>
       <p className={styles.heroLede}>
-        For more than a decade I have built cloud infrastructure where reliability is a product
-        feature. At Twilio I lead platform work that turns one team's solution into every
-        team's foundation, from a multi-million RPS gateway to AI-native operations.
+        I turn problems that every team solves alone into platforms they can all rely on. At
+        Twilio that means a gateway standard validated at multi-million requests per second and
+        DNS that teams manage as code. My current focus is bringing AI into infrastructure operations.
       </p>
       <div className={styles.heroActions}>
         <Link className={styles.primaryCta} to="/docs/case-studies">
@@ -62,7 +62,7 @@ function Hero() {
 const principles = [
   {
     title: 'Reliability is a deliverable',
-    body: 'Five-nines is an engineering commitment, not an aspiration. Every architectural decision is weighed against availability and fault tolerance.',
+    body: 'I set the availability target first, then weigh every architectural decision against it.',
   },
   {
     title: 'Eliminate toil by design',
@@ -70,11 +70,11 @@ const principles = [
   },
   {
     title: 'Platforms over projects',
-    body: 'The highest-leverage work multiplies across the organization, not within a single service.',
+    body: 'A fix helps one service. A paved road helps every team that comes after it.',
   },
   {
     title: 'AI as a force multiplier',
-    body: 'Claude skills and MCP integrations are the next tier of platform engineering. Cognitive overhead is toil in disguise.',
+    body: 'Cognitive overhead is toil in disguise. Claude skills and MCP integrations are how I am taking it on.',
   },
 ];
 
@@ -94,34 +94,39 @@ function Leadership() {
         <div className={styles.narrative}>
           <ul className={styles.evidence} aria-label="Leadership highlights">
             <li>
-              <span className={styles.evidenceValue}>Millions</span>
-              <span className={styles.evidenceLabel}>RPS across the gateway platform I built</span>
+              <span className={styles.evidenceValue}>Org standard</span>
+              <span className={styles.evidenceLabel}>The gateway platform I led, adopted across service domains</span>
             </li>
             <li>
-              <span className={styles.evidenceValue}>Team lead</span>
-              <span className={styles.evidenceLabel}>Leading the Kubernetes platform team</span>
+              <span className={styles.evidenceValue}>All Twilio</span>
+              <span className={styles.evidenceLabel}>Service communication, as one of the team’s leaders</span>
             </li>
             <li>
-              <span className={styles.evidenceValue}>Promotions</span>
-              <span className={styles.evidenceLabel}>Engineers mentored to the next level</span>
+              <span className={styles.evidenceValue}>5 promotions</span>
+              <span className={styles.evidenceLabel}>Engineers I mentor: four to senior, one to staff</span>
             </li>
           </ul>
           <p>
-            I built the <strong>high-throughput gateway infrastructure</strong> that carries
-            cross-service communication at multi-million requests per second. The
-            Kong-based gateway on top of it became the <strong>organizational standard</strong> for
-            cross-domain connectivity.
+            <strong>I turn one solution into the standard.</strong> Each service domain was solving
+            routing, TLS and service discovery on its own. I led the design and delivery of one
+            gateway platform, packaged as a Terraform module, and it became the organizational
+            standard for cross-domain connectivity.
           </p>
           <p>
-            I lead the Kubernetes platform team. Mentoring is part of the job, not a
-            side project: through hands-on mentoring,{' '}
-            <strong>engineers on the team have been promoted to the next level</strong>.
+            <strong>I remove work instead of managing it.</strong> DNS changes used to wait in a
+            ticket queue. Defining the DNS boundary as code removed roughly 80% of the operational
+            toil and let the Kubernetes platform expand across regions.
           </p>
           <p>
-            I treat the platform as a product. Mission-critical services get{' '}
-            <strong>plug-and-play tooling and infrastructure</strong>, from self-service Terraform
-            modules to a DNS boundary that removed roughly 80% of operational toil, so teams ship on a
-            paved road instead of a ticket queue.
+            <strong>I lead beyond a single platform.</strong> I started as one of the leaders of
+            Kubernetes connectivity and service mesh. Today I am one of the leaders of the team
+            responsible for reliable, secure service communication across Twilio, where we
+            introduced autonomous configuration and automated how infrastructure is created and
+            managed.
+          </p>
+          <p>
+            <strong>I grow the engineers around me.</strong> Five engineers I mentor have been
+            promoted: four to senior and one to staff, the level I hold myself.
           </p>
           <blockquote className={styles.pullQuote}>
             The highest-leverage platform work makes every team faster and more reliable
@@ -167,8 +172,8 @@ function Now() {
           </h2>
           <p className={styles.nowBody}>
             The next tier of platform engineering removes cognitive overhead the way the last
-            tier removed manual ops. I build Claude skills and MCP integrations that diagnose
-            incidents, generate Terraform from intent and run self-healing Kubernetes workflows.
+            tier removed manual operations. I am building Claude skills and MCP integrations to
+            diagnose incidents, generate Terraform from intent and automate Kubernetes recovery.
           </p>
         </div>
         <dl className={styles.nowFacts}>

@@ -78,3 +78,14 @@
     padding-left: 0;
   }
 }
+
+/* Keep the strip inside a 320px viewport (WCAG 1.4.10 Reflow). */
+@media (max-width: 380px) {
+  .link {
+    padding-inline: 0.75rem;
+  }
+
+  .value {
+    font-size: 1.875rem;
+  }
+}

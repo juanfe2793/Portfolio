@@ -126,12 +126,12 @@ const config: Config = {
     image: 'img/social-card.png',
     metadata: [
       { name: 'og:title', content: 'Juan Felipe Gómez — Staff Software Engineer' },
-      { name: 'og:description', content: 'Platform infrastructure at organizational scale. Multi-million RPS, five-nines availability, AI-native systems.' },
+      { name: 'og:description', content: 'Platform infrastructure at organizational scale. Gateways validated at multi-million RPS, five-nines availability target, AI-native systems.' },
       { name: 'og:image', content: 'https://juanfe2793.github.io/Portfolio/img/social-card.png' },
       { name: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'Juan Felipe Gómez — Staff Software Engineer' },
-      { name: 'twitter:description', content: 'Platform infrastructure at organizational scale. Multi-million RPS, five-nines availability, AI-native systems.' },
+      { name: 'twitter:description', content: 'Platform infrastructure at organizational scale. Gateways validated at multi-million RPS, five-nines availability target, AI-native systems.' },
       { name: 'twitter:image', content: 'https://juanfe2793.github.io/Portfolio/img/social-card.png' },
     ],
     colorMode: {

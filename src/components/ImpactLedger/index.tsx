@@ -9,10 +9,10 @@ type Metric = {
 };
 
 const metrics: Metric[] = [
-  { value: 'Millions', label: 'Requests / sec on the API gateway', href: '/docs/case-studies/api-gateway' },
+  { value: 'Millions', label: 'Requests / sec validated in gateway stress tests', href: '/docs/case-studies/api-gateway' },
   { value: '99.999%', label: 'Gateway availability target', href: '/docs/case-studies/api-gateway' },
   { value: '~80%', label: 'DNS operational toil removed', href: '/docs/case-studies/dns-modernization' },
-  { value: '10+', label: 'Years building cloud infrastructure', href: '/docs/portfolio/cv' },
+  { value: 'Minutes', label: 'To onboard a new gateway, down from weeks', href: '/docs/case-studies/api-gateway' },
 ];
 
 export default function ImpactLedger(): ReactNode {

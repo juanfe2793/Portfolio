@@ -1,6 +1,6 @@
 ---
-title: Automated Observability & Load Testing
-description: Shifting platform performance engineering left with OpenTelemetry and k6 as CI/CD gates.
+title: Gateway Observability & On-Demand Load Testing
+description: Making a Kong gateway platform measurable with OpenTelemetry, and load testing a two-command task with k6 and Helm.
 sidebar_label: 03 — Observability & Load Testing
 sidebar_position: 3
 ---
@@ -9,34 +9,34 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
 
 <span className="eyebrow">CASE STUDY — 03</span>
 
-# Automated Observability & Load Testing
+# Gateway Observability & On-Demand Load Testing
 
 <CaseStudyHeader
   number="03 / 03"
   role="Staff Software Engineer — Platform Lead"
   duration="2024 – 2025"
-  stack={['OpenTelemetry', 'k6', 'Grafana', 'Prometheus', 'GitHub Actions', 'AWS EKS']}
-  impact="Transformed platform reliability from reactive incident response to proactive, data-driven performance engineering with automated CI/CD gates."
+  stack={['OpenTelemetry', 'Kong', 'Prometheus', 'Grafana', 'k6', 'Helm']}
+  impact="Cut load-test setup from days to two commands, in a framework adopted by multiple engineering teams, and made telemetry a built-in part of the gateway before extending it to other services."
 />
 
-<p className="cs-lead">How standardizing on OpenTelemetry and integrating k6 as a CI/CD performance gate transformed platform reliability — moving from reactive incident response to proactive, data-driven performance engineering.</p>
+<p className="cs-lead">How making reliability easy to measure gave teams a reason to trust a shared gateway, and gave other teams a load-testing tool they could use for their own work.</p>
 
 <div className="cs-metric-grid">
   <div className="cs-metric">
-    <span className="cs-metric-value">100%</span>
-    <span className="cs-metric-label">Observability Coverage</span>
+    <span className="cs-metric-value">Built in</span>
+    <span className="cs-metric-label">Telemetry In The Gateway Module</span>
   </div>
   <div className="cs-metric">
-    <span className="cs-metric-value">15+</span>
-    <span className="cs-metric-label">Bottlenecks Found Pre-Prod</span>
+    <span className="cs-metric-value">2</span>
+    <span className="cs-metric-label">Commands to Run a Load Test</span>
   </div>
   <div className="cs-metric">
-    <span className="cs-metric-value">0</span>
-    <span className="cs-metric-label">Surprise Production Outages</span>
+    <span className="cs-metric-value">Multiple</span>
+    <span className="cs-metric-label">Teams Using the k6 Framework</span>
   </div>
   <div className="cs-metric">
-    <span className="cs-metric-value">Helm</span>
-    <span className="cs-metric-label">Sidecar Distribution</span>
+    <span className="cs-metric-value">Sidecar</span>
+    <span className="cs-metric-label">Telemetry Delivery Model</span>
   </div>
 </div>
 
@@ -44,84 +44,63 @@ import CaseStudyHeader from '@site/src/components/CaseStudyHeader';
 
 <span className="cs-section-tag">The Challenge</span>
 
-## Blind Spots at Scale
+## A Gateway Is Only as Reliable as It Is Measurable
 
-Observability across the Kubernetes platform was fragmented by design — or rather,
-by the absence of one. The consequences were predictable:
+The [domain gateway](/docs/case-studies/api-gateway) was becoming shared infrastructure, but two
+gaps made its reliability hard to prove:
 
-- **Heterogeneous monitoring** — some teams used Prometheus, others proprietary APM tools,
-  others nothing at all. Cross-service incident correlation was nearly impossible.
-- **Load testing as an event** — performance tests happened once, manually, days before a
-  major release. Regressions introduced between releases went undetected until production.
-- **Reactive incident response** — without consistent telemetry, on-call engineers were
-  debugging by intuition rather than data.
-- **No shared baseline** — SLO definitions varied by team, making platform-wide reliability
-  reporting meaningless.
-
-The problem was cultural as much as technical: performance was not built into the delivery process.
+- **Fragmented visibility** — operational visibility differed from one gateway to the next, with no
+  common view of Kong health.
+- **Expensive load testing** — each engineer had to write custom test code and provision
+  infrastructure independently, which created a high barrier to validation.
 
 ---
 
 <span className="cs-section-tag">Architecture</span>
 
-## The Unified Telemetry Pipeline
+## Telemetry Pipeline and Test Framework
 
 ```mermaid
 graph LR
-  subgraph Services["Application Layer — EKS"]
-    S1["Service A\n+ OTel Sidecar"]
-    S2["Service B\n+ OTel Sidecar"]
-    S3["Service N\n+ OTel Sidecar"]
+  ENG["Engineer"]
+
+  subgraph Testing["On-Demand Load Testing"]
+    K6["k6 scenarios<br/>packaged with Helm"]
   end
 
-  subgraph Pipeline["Telemetry Pipeline"]
-    OC["OTel Collector\nCentralized"]
-    PROM["Prometheus"]
-    GRAF["Grafana\nDashboards & Alerts"]
+  subgraph Gateway["Gateway Task"]
+    KONG["Kong"]
+    OC["OTel Collector<br/>sidecar"]
   end
 
-  subgraph Gates["Performance Gates — CI/CD"]
-    GHA["GitHub Actions"]
-    K6["k6 Load Tests\nScripted Scenarios"]
-  end
+  GRAF["Grafana<br/>dashboard templates"]
 
-  S1 & S2 & S3 -->|"OTLP"| OC
-  OC --> PROM
-  PROM --> GRAF
-  GHA -->|"triggers"| K6
-  K6 -->|"Pass / Fail gate"| GHA
-  K6 -->|"metrics"| PROM
+  ENG -->|"two commands"| K6
+  K6 -->|"load"| KONG
+  OC -->|"scrapes Prometheus metrics"| KONG
+  OC -->|"OTLP"| GRAF
 ```
 
 ---
 
 <span className="cs-section-tag">Strategic Solution</span>
 
-## Two Pillars: Unify and Shift Left
+## Two Pillars: Measure and Validate
 
-**Pillar 1: Unified Instrumentation via OpenTelemetry**
+**Pillar 1: OpenTelemetry, starting with Kong**
 
-The key decision was adopting OTel as a *sidecar*, not as a library teams had to integrate.
-By delivering observability via Helm charts, we removed the per-team instrumentation burden entirely.
-Every service running the sidecar automatically exported:
+An OpenTelemetry collector runs as a sidecar next to Kong. It scrapes Kong's Prometheus metrics and
+exports them over OTLP to Grafana. The sidecar ships inside the gateway's
+Terraform module, so a domain team that deploys a gateway gets its telemetry with it. Grafana
+dashboard templates cover Kong health and container metrics.
 
-- **Metrics** — request rate, error rate, latency (RED) via OTel Collector → Prometheus
-- **Traces** — distributed traces across service boundaries via OTel → Jaeger/Tempo
-- **Logs** — structured log correlation with trace context
+Kong was the first integration. OpenTelemetry was later extended to some other services.
 
-No code changes required from application teams.
+**Pillar 2: On-demand performance testing with k6**
 
-**Pillar 2: Shift-Left Performance with k6**
-
-Performance tests were redesigned as *gates* in the CI/CD pipeline, not post-deployment checks.
-Each service's delivery pipeline included:
-
-1. A baseline load test that ran on every PR merge to the main branch.
-2. Threshold assertions (p95 latency, error rate, throughput) that blocked deployment if breached.
-3. Trend reporting into the same Prometheus/Grafana stack for longitudinal analysis.
-
-The cultural shift: performance regressions were now caught by the engineer who introduced them,
-not by the on-call engineer three weeks later.
+The load-testing framework packages k6 with Helm. An engineer can run a comprehensive load test with
+two standard commands, when they need one, without writing custom test code or standing up dedicated
+infrastructure. Some delivery pipelines also ran k6 as a performance gate.
 
 ---
 
@@ -131,14 +110,14 @@ not by the on-call engineer three weeks later.
 
 | Dimension | Before | After |
 |---|---|---|
-| Observability coverage | Inconsistent, team-dependent | 100% for critical services |
-| Performance testing cadence | Pre-release event | Every PR merge |
-| Production bottlenecks found | Post-incident | Pre-deployment (15+ caught) |
-| Cross-service correlation | Manual, slow | Automated via trace context |
-| SLO visibility | Per-team silos | Unified Grafana platform view |
+| Gateway visibility | Fragmented per gateway | Unified via OpenTelemetry pipeline |
+| OpenTelemetry scope | None on container-based Kong | Kong first, then some other services |
+| Load test setup | Days of custom development | Two commands, minutes of execution |
+| Who can run a load test | Engineers who built their own tooling | Any engineer, on demand |
 
-The transition from reactive to proactive performance engineering measurably reduced
-incident frequency and mean-time-to-detection across the platform.
+The framework validated the gateway platform under stress, and then spread. Multiple engineering
+teams adopted it, including the edge team for their own proxy testing. A tool built for one project
+became a shared one.
 
 ---
 
@@ -146,9 +125,8 @@ incident frequency and mean-time-to-detection across the platform.
 
 ## Stack
 
-- **Instrumentation** — OpenTelemetry Collector (sidecar deployment via Helm)
-- **Metrics** — Prometheus + Grafana (dashboards, alerts, SLO tracking)
-- **Load Testing** — k6 (scripted scenarios, threshold-based CI gates)
-- **Packaging** — Helm shared library for sidecar distribution
-- **CI/CD** — GitHub Actions (performance gates on every merge)
-- **Tracing** — OTel → Tempo/Jaeger for distributed trace correlation
+- **Instrumentation** — OpenTelemetry Collector sidecar for Kong
+- **Metrics** — Prometheus metrics exported over OTLP to Grafana
+- **Dashboards** — Grafana templates for Kong health and container metrics
+- **Load Testing** — k6 and Helm, run on demand and as a gate in some delivery pipelines
+- **Packaging** — Telemetry sidecar included in the gateway Terraform module
